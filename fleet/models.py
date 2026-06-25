@@ -152,7 +152,7 @@ class Dispatch(models.Model):
                     vehicle=self.vehicle,
                     start_date__lte=self.return_time.date(),
                 )
-                .exclude(status__in=[Repair.Status.FINISHED, Repair.Status.CANCELLED])
+                .exclude(status__in=[Repair.Status.DONE, Repair.Status.CANCELLED])
                 .filter(models.Q(finish_date__isnull=True) | models.Q(finish_date__gte=self.pickup_time.date()))
                 .first()
             )
@@ -177,7 +177,7 @@ class Repair(models.Model):
     class Status(models.TextChoices):
         PLANNED = "planned", "Planned"
         IN_PROGRESS = "in_progress", "In progress"
-        FINISHED = "finished", "Finished"
+        DONE = "done", "Done"
         CANCELLED = "cancelled", "Cancelled"
 
     vehicle = models.ForeignKey(
