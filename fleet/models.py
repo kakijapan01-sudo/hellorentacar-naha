@@ -110,6 +110,7 @@ class Dispatch(models.Model):
 
     class Meta:
         ordering = ["pickup_time", "vehicle__plate_number"]
+        verbose_name_plural = "Dispatches"
 
     def clean(self):
         errors = {}
